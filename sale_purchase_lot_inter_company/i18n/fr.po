@@ -1,49 +1,83 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* purchase_sale_lot_intercompany
+#   * purchase_sale_lot_intercompany
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 14.0\n"
+"Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-13 18:52+0000\n"
-"PO-Revision-Date: 2023-03-13 19:54+0100\n"
+"POT-Creation-Date: 2026-12-02 15:00+0000\n"
+"PO-Revision-Date: 2026-12-02 15:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-"X-Generator: Poedit 3.2.2\n"
 
-#. module: sale_purchase_lot_inter_company
-#: model:ir.model,name:sale_purchase_lot_inter_company.model_res_company
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model,name:purchase_sale_lot_intercompany.model_res_company
 msgid "Companies"
 msgstr "Sociétés"
 
-#. module: sale_purchase_lot_inter_company
-#: model:ir.model,name:sale_purchase_lot_inter_company.model_res_config_settings
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model,name:purchase_sale_lot_intercompany.model_res_config_settings
 msgid "Config Settings"
-msgstr "res.config.settings"
+msgstr "Paramètres de config"
 
-#. module: sale_purchase_lot_inter_company
-#: model:ir.model,name:sale_purchase_lot_inter_company.model_stock_lot
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model.fields,field_description:purchase_sale_lot_intercompany.field_stock_lot__intercompany_source_lot_id
+msgid "Intercompany Source Lot"
+msgstr "Lot source inter-sociétés"
+
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model,name:purchase_sale_lot_intercompany.model_stock_lot
 msgid "Lot/Serial"
 msgstr "Lot/N° série"
 
-#. module: sale_purchase_lot_inter_company
-#: model:ir.model.fields,field_description:sale_purchase_lot_inter_company.field_res_company__propagated_serial_number_so_po
-#: model:ir.model.fields,field_description:sale_purchase_lot_inter_company.field_res_config_settings__propagated_serial_number_so_po
-#: model_terms:ir.ui.view,arch_db:sale_purchase_lot_inter_company.res_config_settings_view_form
-#, fuzzy
-msgid ""
-"Lots/Serial Numbers are propagated from sales in this company to purchase "
-"orders"
-msgstr "Lots/N° série copiés des ventes de cette société vers les achats inter-sociétés"
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model.fields,field_description:purchase_sale_lot_intercompany.field_res_company__propagated_serial_number
+msgid "Lots/Serial Numbers are propogated in this company"
+msgstr "Lot/N° série copiés dans cette société"
 
-#. module: sale_purchase_lot_inter_company
-#: model:ir.model,name:sale_purchase_lot_inter_company.model_sale_order
-#, fuzzy
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model.fields,field_description:purchase_sale_lot_intercompany.field_res_config_settings__propagated_serial_number
+msgid "Lots/Serial Numbers propagated in sale"
+msgstr "Lot/N° série copiés dans les commandes de ventes"
+
+#. module: purchase_sale_lot_intercompany
+#: model_terms:ir.ui.view,arch_db:purchase_sale_lot_intercompany.res_config_settings_view_form
+msgid "Propagated Lots in sale from purchase"
+msgstr "Lot/N° série copiés des achats vers les ventes"
+
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model,name:purchase_sale_lot_intercompany.model_purchase_order
+msgid "Purchase Order"
+msgstr "Commande fournisseur"
+
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model,name:purchase_sale_lot_intercompany.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Ligne de commande fournisseur"
+
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model,name:purchase_sale_lot_intercompany.model_sale_order
 msgid "Sales Order"
-msgstr "Bon de commande de vente"
+msgstr "Bon de commande"
+
+#. module: purchase_sale_lot_intercompany
+#: model:ir.model,name:purchase_sale_lot_intercompany.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Ligne de bon de commande"
+
+#. module: purchase_sale_lot_intercompany
+#. odoo-python
+#: code:addons/purchase_sale_lot_intercompany/models/purchase_order_line.py:0
+#, python-format
+msgid ""
+"You cannot change the lot of %(line)s: the intercompany sale order "
+"%(order)s is already delivered."
+msgstr ""
+"Vous ne pouvez pas changer le lot de %(line)s : la commande de vente "
+"inter-sociétés %(order)s est déjà livrée."
