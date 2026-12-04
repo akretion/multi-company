@@ -193,33 +193,34 @@ class PurchaseOrder(models.Model):
         return new_line._convert_to_write(new_line._cache)
 
     def button_cancel(self):
-        if self.intercompany_sale_order_id:
-            if self.intercompany_sale_order_id.sudo().state not in [
-                "draft",
-                "sent",
-                "cancel",
-            ]:
-                raise UserError(
-                    _(
-                        "You can not cancel your purchase order %s.\n"
-                        "The sale order %s at your supplier %s that is linked "
-                        "to your purchase order, is in the state %s.\n"
-                        "In order to cancel your purchase order, you must first "
-                        "ask your supplier to cancel his sale order."
+        for order in self:
+            if order.intercompany_sale_order_id:
+                if order.intercompany_sale_order_id.sudo().state not in [
+                    "draft",
+                    "sent",
+                    "cancel",
+                ]:
+                    raise UserError(
+                        _(
+                            "You can not cancel your purchase order %s.\n"
+                            "The sale order %s at your supplier %s that is linked "
+                            "to your purchase order, is in the state %s.\n"
+                            "In order to cancel your purchase order, you must first "
+                            "ask your supplier to cancel his sale order."
+                        )
+                        % (
+                            order.name,
+                            order.intercompany_sale_order_id.sudo().name,
+                            order.partner_id.name,
+                            order.intercompany_sale_order_id.sudo().state,
+                        )
                     )
-                    % (
-                        self.name,
-                        self.intercompany_sale_order_id.sudo().name,
-                        self.partner_id.name,
-                        self.intercompany_sale_order_id.sudo().state,
-                    )
-                )
-            if self.intercompany_sale_order_id.sudo().state in [
-                "draft",
-                "sent",
-            ]:
-                self.intercompany_sale_order_id.sudo().action_cancel()
-            self.write({"partner_ref": False})
+                if order.intercompany_sale_order_id.sudo().state in [
+                    "draft",
+                    "sent",
+                ]:
+                    order.intercompany_sale_order_id.sudo().action_cancel()
+                order.write({"partner_ref": False})
         return super().button_cancel()
 
 
